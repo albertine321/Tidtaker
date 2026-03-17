@@ -1,0 +1,65 @@
+:root{
+  --bg:#f6f7fb;
+  --card:#ffffff;
+  --accent:#2b6cff;
+  --muted:#6b7280;
+  --shadow: 0 6px 18px rgba(35,40,60,0.08);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background:linear-gradient(180deg,var(--bg),#eef2ff);
+  color:#111827;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+}
+.container{
+  width:100%;
+  max-width:760px;
+  background:var(--card);
+  padding:28px;
+  border-radius:12px;
+  box-shadow:var(--shadow);
+}
+h1{margin:0 0 18px 0;font-size:20px}
+.clock-area{display:flex;justify-content:center;margin-bottom:20px}
+.clock{
+  width:320px;
+  height:320px;
+  border-radius:50%;
+  background:radial-gradient(circle at 50% 40%, #ffffff 0%, #f3f6ff 40%);
+  border:10px solid #fbfbff;
+  position:relative;
+  box-shadow:inset 0 -6px 18px rgba(0,0,0,0.03);
+}
+.ticks::before{
+  content:"";
+  position:absolute;inset:0;border-radius:50%;
+  background-image:conic-gradient(from 0deg,var(--muted) 0.5deg, transparent 0.5deg 3deg);
+  opacity:0.06;pointer-events:none
+}
+.hand{position:absolute;left:50%;top:50%;transform-origin:50% 90%;transition:transform 0.08s linear}
+.hand.hour{width:8px;height:80px;background:#111827;border-radius:6px;z-index:3}
+.hand.minute{width:6px;height:110px;background:#111827;border-radius:6px;z-index:2}
+.hand.second{width:2px;height:130px;background:var(--accent);z-index:1;box-shadow:0 0 6px rgba(43,108,255,0.3)}
+.center-pin{position:absolute;left:50%;top:50%;width:14px;height:14px;background:#111827;border-radius:50%;transform:translate(-50%,-50%);z-index:4}
+.number{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-weight:700;color:var(--muted);user-select:none}
+
+.timer-area{display:flex;flex-direction:column;align-items:center}
+.timer-display{font-family:monospace;background:#0f1724;color:#fff;padding:12px 18px;border-radius:8px;font-size:24px;letter-spacing:1px;margin-bottom:12px}
+.controls{display:flex;gap:10px}
+button{padding:10px 14px;border-radius:8px;border:0;background:var(--accent);color:#fff;cursor:pointer;font-weight:600}
+button[disabled]{opacity:0.5;cursor:not-allowed;background:#9fb5ff}
+.hint{color:var(--muted);font-size:13px;margin-top:10px}
+
+@media (max-width:480px){
+  .clock{width:220px;height:220px}
+  .hand.hour{height:56px}
+  .hand.minute{height:80px}
+  .hand.second{height:96px}
+  .timer-display{font-size:18px}
+}

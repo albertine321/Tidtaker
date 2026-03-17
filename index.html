@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="no">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Analog klokke + Tidtaker</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>Analog klokke og tidtaker</h1>
+
+      <section class="clock-area">
+        <div class="clock" id="clock">
+          <div class="hand hour" id="hour"></div>
+          <div class="hand minute" id="minute"></div>
+          <div class="hand second" id="second"></div>
+          <div class="center-pin"></div>
+          <div class="ticks" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <section class="timer-area">
+        <div class="timer-display" id="timerDisplay">00:00:00.00</div>
+        <div class="controls">
+          <button id="startBtn">Start</button>
+          <button id="pauseBtn" disabled>Pause</button>
+          <button id="resetBtn" disabled>Reset</button>
+        </div>
+        <p class="hint">Tidtaker og klokke bruker samme tidsreferanse (systemtid) for konsistent visning.</p>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
